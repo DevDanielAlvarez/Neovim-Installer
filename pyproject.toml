@@ -1,0 +1,19 @@
+[project]
+name = "nvim-installer"
+version = "0.1.0"
+description = "Instalador interativo de Neovim — baixa direto dos releases oficiais do GitHub"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "questionary>=2.0",
+]
+
+[project.scripts]
+nvim-installer = "nvim_installer.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nvim_installer*"]
