@@ -4,95 +4,93 @@
 
 # nvim-installer
 
-Instalador interativo de Neovim via terminal. Busca as versões direto dos
-[releases oficiais no GitHub](https://github.com/neovim/neovim/releases)
-(sem depender do pacote, geralmente desatualizado, do gerenciador de
-pacotes da sua distro) e te deixa escolher qual instalar ou remover, num
-menu simples.
+Interactive terminal installer for Neovim. Fetches versions straight from
+the [official GitHub releases](https://github.com/neovim/neovim/releases)
+(instead of relying on your distro's package manager, which is usually
+outdated) and lets you pick which one to install or remove, from a simple
+menu.
 
-Baseado na [doc oficial de instalação](https://neovim.io/doc/install/) do
-Neovim.
+Based on the [official installation doc](https://neovim.io/doc/install/)
+for Neovim.
 
-## Instalação
+## Installation
 
 ```bash
-git clone <url-do-repo> nvim-installer
+git clone <repo-url> nvim-installer
 cd nvim-installer
 ./install.sh
 ```
 
-O `install.sh` usa [`pipx`](https://pipx.pypa.io/) se estiver disponível
-(instalação isolada, recomendado). Se não tiver `pipx`, ele cria um `.venv`
-local dentro do próprio projeto e coloca um `nvim-installer` em
-`~/.local/bin` (garanta que essa pasta está no seu `PATH`).
+`install.sh` uses [`pipx`](https://pipx.pypa.io/) if it's available
+(isolated install, recommended). If `pipx` isn't found, it creates a local
+`.venv` inside the project itself and puts a `nvim-installer` command in
+`~/.local/bin` (make sure that folder is in your `PATH`).
 
-Requisitos: Python 3.10+.
+Requirements: Python 3.10+.
 
-## Uso
+## Usage
 
 ```bash
 nvim-installer
 ```
 
-O comando primeiro pergunta o idioma (**English**, **Español** ou
-**Português (Brasil)**), detecta seu sistema operacional/distro, e
-mostra um menu com quatro opções:
+The command first asks for a language (**English**, **Español**, or
+**Português (Brasil)**), detects your OS/distro, and shows a menu with
+four options:
 
-- **Instalar uma versão do Neovim** — lista as últimas 50 versões do
-  Neovim (buscadas ao vivo na API do GitHub) pra você escolher e
-  baixar.
-- **Desinstalar uma versão do Neovim** — lista só as versões que este
-  instalador colocou no seu sistema, pra você remover.
-- **Instalar o LazyVim starter kit** — faz backup da sua config atual
-  (se houver) e clona o [starter oficial do LazyVim](https://github.com/LazyVim/starter)
-  na pasta de config do Neovim.
-- **Desinstalar o LazyVim starter kit** — remove a config clonada
-  (o backup, se você tiver feito um, não é apagado).
+- **Install a Neovim version** — lists the last 50 Neovim releases
+  (fetched live from the GitHub API) for you to pick and download.
+- **Uninstall a Neovim version** — lists only the versions this
+  installer put on your system, for you to remove.
+- **Install the LazyVim starter kit** — backs up your current config
+  (if any) and clones the [official LazyVim starter](https://github.com/LazyVim/starter)
+  into your Neovim config folder.
+- **Uninstall the LazyVim starter kit** — removes the cloned config
+  (any backup you made is left untouched).
 
-## Plataformas suportadas
+## Supported platforms
 
-| SO / distro | Status |
+| OS / distro | Status |
 |---|---|
 | Debian, Ubuntu, Mint, Pop!_OS (`ID_LIKE=debian`) | ✅ |
-| Arch, Manjaro | ⏳ planejado |
-| Fedora, RHEL | ⏳ planejado |
-| macOS | ⏳ planejado |
-| Windows | ⏳ planejado |
+| Arch, Manjaro | ⏳ planned |
+| Fedora, RHEL | ⏳ planned |
+| macOS | ⏳ planned |
+| Windows | ⏳ planned |
 
-Cada linha da tabela acima vira, na prática, um arquivo isolado dentro de
-`nvim_installer/platforms/` responsável só por aquele ambiente — instalar
-e desinstalar variam de sistema pra sistema (gerenciador de pacotes vs.
-binário oficial, onde fica o PATH, etc.), então não existe lógica
-genérica compartilhada entre eles.
+Each row in the table above becomes, in practice, an isolated file inside
+`nvim_installer/platforms/` responsible only for that environment —
+installing and uninstalling vary from system to system (package manager
+vs. official binary, where the PATH lives, etc.), so there's no generic
+logic shared between them.
 
-## Como funciona por baixo (resumo)
+## How it works under the hood (summary)
 
 ```
 nvim_installer/
-├── main.py                 # menu interativo
-├── detect.py                # detecta OS e, no Linux, a distro
-├── github_releases.py       # busca + cacheia as releases do GitHub
-├── i18n/                    # traduções (en.json, es.json, pt_BR.json)
+├── main.py                 # interactive menu
+├── detect.py                # detects OS and, on Linux, the distro
+├── github_releases.py       # fetches + caches GitHub releases
+├── i18n/                    # translations (en.json, es.json, pt_BR.json)
 ├── platforms/
-│   ├── base.py              # interface comum (InstallerStrategy)
-│   ├── registry.py          # escolhe a estratégia certa pra sua máquina
-│   └── linux/debian.py      # estratégia pra distros baseadas em Debian
+│   ├── base.py              # common interface (InstallerStrategy)
+│   ├── registry.py          # picks the right strategy for your machine
+│   └── linux/debian.py      # strategy for Debian-based distros
 └── lazyvim/
-    ├── base.py              # interface comum (LazyVimStrategy)
-    ├── registry.py          # escolhe a estratégia certa pro seu OS
-    ├── linux.py             # instala/remove o LazyVim no Linux
-    ├── macos.py             # idem, macOS
-    └── windows.py           # idem, Windows
+    ├── base.py              # common interface (LazyVimStrategy)
+    ├── registry.py          # picks the right strategy for your OS
+    ├── linux.py             # installs/removes LazyVim on Linux
+    ├── macos.py             # same, macOS
+    └── windows.py           # same, Windows
 ```
 
-Detalhes de arquitetura e como adicionar suporte a uma distro/OS nova
-estão em
+Architecture details and how to add support for a new distro/OS live in
 [`.claude/skills/nvim-installer-architecture/SKILL.md`](.claude/skills/nvim-installer-architecture/SKILL.md)
-(instalação do binário) e
+(binary installation) and
 [`.claude/skills/nvim-installer-lazyvim/SKILL.md`](.claude/skills/nvim-installer-lazyvim/SKILL.md)
 (LazyVim starter kit).
 
-## Desenvolvimento
+## Development
 
 ```bash
 python3 -m venv .venv
