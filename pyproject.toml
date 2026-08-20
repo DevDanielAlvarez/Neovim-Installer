@@ -6,6 +6,8 @@ requires-python = ">=3.10"
 dependencies = [
     "requests>=2.31",
     "questionary>=2.0",
+    "rich>=13.0",
+    "pyfiglet>=1.0",
 ]
 
 [project.scripts]
@@ -17,3 +19,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["nvim_installer*"]
+
+[tool.setuptools.package-data]
+"nvim_installer.i18n" = ["*.json"]
