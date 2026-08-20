@@ -8,12 +8,19 @@ from rich.text import Text
 
 console = Console()
 
-_BANNER = pyfiglet.figlet_format("nvim-installer", font="small")
+_BANNER_TOP = pyfiglet.figlet_format("nvim", font="ansi_shadow").rstrip("\n").splitlines()
+_BANNER_BOTTOM = pyfiglet.figlet_format("installer", font="ansi_shadow").rstrip("\n").splitlines()
+_BANNER_WIDTH = max(len(line) for line in _BANNER_TOP + _BANNER_BOTTOM)
+_BANNER = "\n".join(
+    [line.center(_BANNER_WIDTH) for line in _BANNER_TOP]
+    + [""]
+    + [line.center(_BANNER_WIDTH) for line in _BANNER_BOTTOM]
+)
 
 
 def print_banner() -> None:
     banner = Panel(
-        Text(_BANNER.rstrip("\n"), style="bold green"),
+        Text(_BANNER, style="bold green"),
         border_style="bright_blue",
         padding=(0, 2),
         expand=False,
